@@ -1,0 +1,495 @@
+{
+  "meta": {
+    "step": "决赛第 07 步 · 班次负荷与人机共同空档",
+    "generated_at": "2026-12-16 13:21:45",
+    "synthetic_data": true,
+    "source": "step06_calendar_results.json: snapshot_base + snapshot_calendar, case_a_calendar_vs_plain.calendar",
+    "notice": "合成数据，仅反映已排工序负荷；未计入企业路线/工时/授权缺失的订单",
+    "calendar_axis": "首日 08:00 = 0；半开区间；第 k 班窗口 = [k*span, k*span+day)",
+    "python": "3.12.10",
+    "ortools": "9.15.6755"
+  },
+  "load": {
+    "ok": true,
+    "shifts": [
+      {
+        "index": 0,
+        "label": "第1班 08:00–16:00",
+        "window": [
+          0,
+          480
+        ],
+        "window_hhmm": [
+          "08:00",
+          "16:00"
+        ],
+        "machines": [
+          {
+            "shift": 0,
+            "shift_label": "第1班 08:00–16:00",
+            "resource": "M3",
+            "side": "设备",
+            "calendar_listed": true,
+            "capacity_min": 180,
+            "used_min": 150,
+            "free_min": 30,
+            "load_rate": 0.8333,
+            "load_pct": "83.33%",
+            "gaps": [
+              {
+                "start": 450,
+                "end": 480,
+                "start_hhmm": "15:30",
+                "end_hhmm": "16:00",
+                "min": 30
+              }
+            ],
+            "ops": [
+              {
+                "job": "J2",
+                "seq": 20,
+                "kind": "钻",
+                "start": 300,
+                "end": 390,
+                "start_hhmm": "13:00",
+                "end_hhmm": "14:30",
+                "min": 90,
+                "frozen": false
+              },
+              {
+                "job": "J1",
+                "seq": 20,
+                "kind": "钻",
+                "start": 390,
+                "end": 450,
+                "start_hhmm": "14:30",
+                "end_hhmm": "15:30",
+                "min": 60,
+                "frozen": false
+              }
+            ]
+          },
+          {
+            "shift": 0,
+            "shift_label": "第1班 08:00–16:00",
+            "resource": "M2",
+            "side": "设备",
+            "calendar_listed": true,
+            "capacity_min": 480,
+            "used_min": 300,
+            "free_min": 180,
+            "load_rate": 0.625,
+            "load_pct": "62.50%",
+            "gaps": [
+              {
+                "start": 300,
+                "end": 480,
+                "start_hhmm": "13:00",
+                "end_hhmm": "16:00",
+                "min": 180
+              }
+            ],
+            "ops": [
+              {
+                "job": "J2",
+                "seq": 10,
+                "kind": "铣",
+                "start": 0,
+                "end": 180,
+                "start_hhmm": "08:00",
+                "end_hhmm": "11:00",
+                "min": 180,
+                "frozen": false
+              },
+              {
+                "job": "J1",
+                "seq": 10,
+                "kind": "铣",
+                "start": 180,
+                "end": 300,
+                "start_hhmm": "11:00",
+                "end_hhmm": "13:00",
+                "min": 120,
+                "frozen": false
+              }
+            ]
+          }
+        ],
+        "workers": [
+          {
+            "shift": 0,
+            "shift_label": "第1班 08:00–16:00",
+            "resource": "W2",
+            "side": "人员",
+            "calendar_listed": true,
+            "capacity_min": 480,
+            "used_min": 300,
+            "free_min": 180,
+            "load_rate": 0.625,
+            "load_pct": "62.50%",
+            "gaps": [
+              {
+                "start": 300,
+                "end": 480,
+                "start_hhmm": "13:00",
+                "end_hhmm": "16:00",
+                "min": 180
+              }
+            ],
+            "ops": [
+              {
+                "job": "J2",
+                "seq": 10,
+                "kind": "铣",
+                "start": 0,
+                "end": 180,
+                "start_hhmm": "08:00",
+                "end_hhmm": "11:00",
+                "min": 180,
+                "frozen": false
+              },
+              {
+                "job": "J1",
+                "seq": 10,
+                "kind": "铣",
+                "start": 180,
+                "end": 300,
+                "start_hhmm": "11:00",
+                "end_hhmm": "13:00",
+                "min": 120,
+                "frozen": false
+              }
+            ]
+          },
+          {
+            "shift": 0,
+            "shift_label": "第1班 08:00–16:00",
+            "resource": "W1",
+            "side": "人员",
+            "calendar_listed": true,
+            "capacity_min": 480,
+            "used_min": 150,
+            "free_min": 330,
+            "load_rate": 0.3125,
+            "load_pct": "31.25%",
+            "gaps": [
+              {
+                "start": 0,
+                "end": 300,
+                "start_hhmm": "08:00",
+                "end_hhmm": "13:00",
+                "min": 300
+              },
+              {
+                "start": 450,
+                "end": 480,
+                "start_hhmm": "15:30",
+                "end_hhmm": "16:00",
+                "min": 30
+              }
+            ],
+            "ops": [
+              {
+                "job": "J2",
+                "seq": 20,
+                "kind": "钻",
+                "start": 300,
+                "end": 390,
+                "start_hhmm": "13:00",
+                "end_hhmm": "14:30",
+                "min": 90,
+                "frozen": false
+              },
+              {
+                "job": "J1",
+                "seq": 20,
+                "kind": "钻",
+                "start": 390,
+                "end": 450,
+                "start_hhmm": "14:30",
+                "end_hhmm": "15:30",
+                "min": 60,
+                "frozen": false
+              }
+            ]
+          }
+        ],
+        "machine_used_min": 450,
+        "worker_used_min": 450
+      },
+      {
+        "index": 1,
+        "label": "第2班 次日 08:00–次日 16:00",
+        "window": [
+          1440,
+          1920
+        ],
+        "window_hhmm": [
+          "次日 08:00",
+          "次日 16:00"
+        ],
+        "machines": [
+          {
+            "shift": 1,
+            "shift_label": "第2班 次日 08:00–次日 16:00",
+            "resource": "M2",
+            "side": "设备",
+            "calendar_listed": true,
+            "capacity_min": 0,
+            "used_min": 0,
+            "free_min": 0,
+            "load_rate": null,
+            "load_pct": "无可用时段",
+            "gaps": [],
+            "ops": []
+          },
+          {
+            "shift": 1,
+            "shift_label": "第2班 次日 08:00–次日 16:00",
+            "resource": "M3",
+            "side": "设备",
+            "calendar_listed": true,
+            "capacity_min": 0,
+            "used_min": 0,
+            "free_min": 0,
+            "load_rate": null,
+            "load_pct": "无可用时段",
+            "gaps": [],
+            "ops": []
+          }
+        ],
+        "workers": [
+          {
+            "shift": 1,
+            "shift_label": "第2班 次日 08:00–次日 16:00",
+            "resource": "W1",
+            "side": "人员",
+            "calendar_listed": true,
+            "capacity_min": 0,
+            "used_min": 0,
+            "free_min": 0,
+            "load_rate": null,
+            "load_pct": "无可用时段",
+            "gaps": [],
+            "ops": []
+          },
+          {
+            "shift": 1,
+            "shift_label": "第2班 次日 08:00–次日 16:00",
+            "resource": "W2",
+            "side": "人员",
+            "calendar_listed": true,
+            "capacity_min": 0,
+            "used_min": 0,
+            "free_min": 0,
+            "load_rate": null,
+            "load_pct": "无可用时段",
+            "gaps": [],
+            "ops": []
+          }
+        ],
+        "machine_used_min": 0,
+        "worker_used_min": 0
+      }
+    ],
+    "totals": {
+      "machine_used_min": 450,
+      "worker_used_min": 450,
+      "machine_count": 2,
+      "worker_count": 2
+    },
+    "notes": [
+      "合成数据，仅反映已排工序负荷",
+      "可用时间 = 班次窗口 ∩ 资源日历；旧快照无日历时取全班",
+      "未计入负荷：企业路线、工时或人员授权缺失的订单"
+    ]
+  },
+  "slots": {
+    "drill_30min": {
+      "ok": true,
+      "shift": 0,
+      "shift_label": "第1班 08:00–16:00",
+      "kind": "钻",
+      "machine": "M3",
+      "worker": "W1",
+      "need_min": 30,
+      "event_at_floor": 0,
+      "common_windows": [
+        {
+          "start": 450,
+          "end": 480,
+          "start_hhmm": "15:30",
+          "end_hhmm": "16:00",
+          "min": 30
+        }
+      ],
+      "longest_min": 30,
+      "fits": true,
+      "earliest": {
+        "start": 450,
+        "end": 480,
+        "start_hhmm": "15:30",
+        "end_hhmm": "16:00"
+      },
+      "reason": "可放入：最长连续共同空档 30 分钟 ≥ 30 分钟",
+      "boundary_note": "此判断只说明现有计划下人机时间是否足够；交期与整单可行性由后续重排判断"
+    },
+    "drill_40min": {
+      "ok": true,
+      "shift": 0,
+      "shift_label": "第1班 08:00–16:00",
+      "kind": "钻",
+      "machine": "M3",
+      "worker": "W1",
+      "need_min": 40,
+      "event_at_floor": 0,
+      "common_windows": [
+        {
+          "start": 450,
+          "end": 480,
+          "start_hhmm": "15:30",
+          "end_hhmm": "16:00",
+          "min": 30
+        }
+      ],
+      "longest_min": 30,
+      "fits": false,
+      "earliest": null,
+      "reason": "放不下：最长连续共同空档仅 30 分钟 < 40 分钟；多段空档不能拼接，工序须落在单个连续窗口内",
+      "boundary_note": "此判断只说明现有计划下人机时间是否足够；交期与整单可行性由后续重排判断"
+    },
+    "reject_unqualified_machine": {
+      "ok": false,
+      "fits": false,
+      "reason": "M3 不是 铣 工序的合格设备"
+    },
+    "reject_unqualified_worker": {
+      "ok": false,
+      "fits": false,
+      "reason": "W2 不具备 钻 工序技能"
+    }
+  },
+  "counterexample_two_gaps": {
+    "what": "合成反例：人机共有两段各 15 分钟空档（08:00–08:15、08:45–09:00），中间被一道 30 分钟工序占用",
+    "load_ok": true,
+    "windows": [
+      {
+        "start": 0,
+        "end": 15,
+        "start_hhmm": "08:00",
+        "end_hhmm": "08:15",
+        "min": 15
+      },
+      {
+        "start": 45,
+        "end": 60,
+        "start_hhmm": "08:45",
+        "end_hhmm": "09:00",
+        "min": 15
+      }
+    ],
+    "need_30": {
+      "fits": false,
+      "longest_min": 15,
+      "reason": "放不下：最长连续共同空档仅 15 分钟 < 30 分钟；多段空档不能拼接，工序须落在单个连续窗口内"
+    },
+    "need_15": {
+      "fits": true,
+      "earliest": {
+        "start": 0,
+        "end": 15,
+        "start_hhmm": "08:00",
+        "end_hhmm": "08:15"
+      }
+    }
+  },
+  "legacy_snapshot_plain": {
+    "m3_shift1": {
+      "shift": 0,
+      "shift_label": "第1班 08:00–16:00",
+      "resource": "M3",
+      "side": "设备",
+      "calendar_listed": false,
+      "capacity_min": 480,
+      "used_min": 150,
+      "free_min": 330,
+      "load_rate": 0.3125,
+      "load_pct": "31.25%",
+      "gaps": [
+        {
+          "start": 0,
+          "end": 120,
+          "start_hhmm": "08:00",
+          "end_hhmm": "10:00",
+          "min": 120
+        },
+        {
+          "start": 270,
+          "end": 480,
+          "start_hhmm": "12:30",
+          "end_hhmm": "16:00",
+          "min": 210
+        }
+      ],
+      "ops": [
+        {
+          "job": "J1",
+          "seq": 20,
+          "kind": "钻",
+          "start": 120,
+          "end": 180,
+          "start_hhmm": "10:00",
+          "end_hhmm": "11:00",
+          "min": 60,
+          "frozen": false
+        },
+        {
+          "job": "J2",
+          "seq": 20,
+          "kind": "钻",
+          "start": 180,
+          "end": 270,
+          "start_hhmm": "11:00",
+          "end_hhmm": "12:30",
+          "min": 90,
+          "frozen": false
+        }
+      ]
+    },
+    "totals": {
+      "machine_used_min": 450,
+      "worker_used_min": 450,
+      "machine_count": 3,
+      "worker_count": 2
+    },
+    "note": "旧快照无 availability：可用时间取全班窗口"
+  },
+  "no_solution": {
+    "status": "INFEASIBLE",
+    "rows": 0,
+    "gate": {
+      "ok": false,
+      "reason": "求解状态 INFEASIBLE：无可用排程，不做负荷计算"
+    }
+  },
+  "checks": {
+    "load_gate_ok": true,
+    "m3_first_shift_capacity_180": true,
+    "m3_first_shift_used_150": true,
+    "m3_first_shift_free_30": true,
+    "m3_load_rate_83_33": true,
+    "machine_side_total_450": true,
+    "worker_side_total_450": true,
+    "m3_second_shift_no_capacity": true,
+    "slot_30_fits_1530_1600": true,
+    "slot_40_not_fit": true,
+    "eligibility_checked_machine": true,
+    "eligibility_checked_worker": true,
+    "counterexample_two_15_windows": true,
+    "counterexample_15_fits": true,
+    "legacy_snapshot_m3_480": true,
+    "no_solution_skipped": true,
+    "load_sorted_desc": true
+  },
+  "checks_ok": true
+}

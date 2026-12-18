@@ -1,0 +1,1202 @@
+{
+ "meta": {
+  "step": "第 02 步 急单插入实验（修订版：真实次班坐标 / 逐道路线校验 / frozen 定义）",
+  "calendar": "首日 08:00 = 0，首日 16:00 = 480，次日 08:00 = 1440，次日 16:00 = 1920；第 k 日班次窗口 = [k*1440, k*1440+480)",
+  "shift": "单班 08:00—16:00，共 480 分钟，不可中断、不可跨班",
+  "frozen_definition": "frozen 表示「事件时刻 10:00 到来时该工序已开工或已完工」（判据 start < 120）；未开工的未来工序即使保留原时段也不属于冻结，策略 A 中那三道以 held 标记「策略约束：保留原时段」",
+  "freeze_at": 120,
+  "freeze_at_hhmm": "10:00",
+  "input_source": "《01-急单插入实验设计.md》修订版第 2 节（合成数据）",
+  "weights": {
+   "J1": 1,
+   "J2": 2,
+   "U": 4
+  }
+ },
+ "inputs": {
+  "orders": {
+   "J1": {
+    "arrive": 0,
+    "ready": 0,
+    "due": 300,
+    "due_hhmm": "13:00",
+    "weight": 1,
+    "ops": [
+     {
+      "seq": 10,
+      "kind": "车",
+      "min": 40
+     },
+     {
+      "seq": 20,
+      "kind": "铣",
+      "min": 120
+     },
+     {
+      "seq": 30,
+      "kind": "检",
+      "min": 20
+     }
+    ]
+   },
+   "J2": {
+    "arrive": 0,
+    "ready": 0,
+    "due": 220,
+    "due_hhmm": "11:40",
+    "weight": 2,
+    "ops": [
+     {
+      "seq": 10,
+      "kind": "铣",
+      "min": 60
+     },
+     {
+      "seq": 20,
+      "kind": "车",
+      "min": 50
+     }
+    ]
+   },
+   "U": {
+    "arrive": 120,
+    "ready": 120,
+    "due": 180,
+    "due_hhmm": "11:00",
+    "weight": 4,
+    "ops": [
+     {
+      "seq": 10,
+      "kind": "铣",
+      "min": 30
+     },
+     {
+      "seq": 20,
+      "kind": "车",
+      "min": 25
+     }
+    ]
+   }
+  },
+  "machines": {
+   "车": [
+    "L1",
+    "L2"
+   ],
+   "铣": [
+    "M1"
+   ],
+   "检": [
+    "Q1"
+   ]
+  },
+  "workers": {
+   "P1": [
+    "车"
+   ],
+   "P2": [
+    "车",
+    "铣"
+   ],
+   "P3": [
+    "检"
+   ]
+  }
+ },
+ "baseline": {
+  "rows": [
+   {
+    "job": "J1",
+    "seq": 10,
+    "kind": "车",
+    "min": 40,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 0,
+    "start_hhmm": "08:00",
+    "end": 40,
+    "end_hhmm": "08:40",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J1",
+    "seq": 20,
+    "kind": "铣",
+    "min": 120,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 40,
+    "start_hhmm": "08:40",
+    "end": 160,
+    "end_hhmm": "10:40",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J1",
+    "seq": 30,
+    "kind": "检",
+    "min": 20,
+    "machine": "Q1",
+    "worker": "P3",
+    "start": 160,
+    "start_hhmm": "10:40",
+    "end": 180,
+    "end_hhmm": "11:00",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J2",
+    "seq": 10,
+    "kind": "铣",
+    "min": 60,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 160,
+    "start_hhmm": "10:40",
+    "end": 220,
+    "end_hhmm": "11:40",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J2",
+    "seq": 20,
+    "kind": "车",
+    "min": 50,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 220,
+    "start_hhmm": "11:40",
+    "end": 270,
+    "end_hhmm": "12:30",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   }
+  ],
+  "metrics": {
+   "per_job": {
+    "J1": {
+     "end": 180,
+     "end_hhmm": "11:00",
+     "due": 300,
+     "due_hhmm": "13:00",
+     "tardiness": 0,
+     "weight": 1,
+     "on_time": true
+    },
+    "J2": {
+     "end": 270,
+     "end_hhmm": "12:30",
+     "due": 220,
+     "due_hhmm": "11:40",
+     "tardiness": 50,
+     "weight": 2,
+     "on_time": false
+    },
+    "U": {
+     "end": null,
+     "end_hhmm": "不适用",
+     "tardiness": null,
+     "on_time": null
+    }
+   },
+   "ends": {
+    "J1": 180,
+    "J2": 270
+   },
+   "tardiness": {
+    "J1": 0,
+    "J2": 50
+   },
+   "weighted_tardiness": 100.0,
+   "on_time": "1/2",
+   "on_time_num": 1,
+   "on_time_den": 2,
+   "first_start": {
+    "J1": 0,
+    "J2": 160
+   },
+   "wait": {
+    "J1": 0,
+    "J2": 160
+   },
+   "processing": {
+    "J1": 180,
+    "J2": 110
+   },
+   "makespan": 270,
+   "makespan_hhmm": "12:30",
+   "ends_hhmm": {
+    "J1": "11:00",
+    "J2": "12:30"
+   }
+  },
+  "changes": [],
+  "added": 0,
+  "note": "事件前计划，frozen 一律 False（事件尚未发生）"
+ },
+ "strategy_a": {
+  "rows": [
+   {
+    "job": "J1",
+    "seq": 10,
+    "kind": "车",
+    "min": 40,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 0,
+    "start_hhmm": "08:00",
+    "end": 40,
+    "end_hhmm": "08:40",
+    "frozen": true,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J1",
+    "seq": 20,
+    "kind": "铣",
+    "min": 120,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 40,
+    "start_hhmm": "08:40",
+    "end": 160,
+    "end_hhmm": "10:40",
+    "frozen": true,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J1",
+    "seq": 30,
+    "kind": "检",
+    "min": 20,
+    "machine": "Q1",
+    "worker": "P3",
+    "start": 160,
+    "start_hhmm": "10:40",
+    "end": 180,
+    "end_hhmm": "11:00",
+    "frozen": false,
+    "held": true,
+    "hold_reason": "策略约束：未开工但保留原时段（非冻结）"
+   },
+   {
+    "job": "J2",
+    "seq": 10,
+    "kind": "铣",
+    "min": 60,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 160,
+    "start_hhmm": "10:40",
+    "end": 220,
+    "end_hhmm": "11:40",
+    "frozen": false,
+    "held": true,
+    "hold_reason": "策略约束：未开工但保留原时段（非冻结）"
+   },
+   {
+    "job": "J2",
+    "seq": 20,
+    "kind": "车",
+    "min": 50,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 220,
+    "start_hhmm": "11:40",
+    "end": 270,
+    "end_hhmm": "12:30",
+    "frozen": false,
+    "held": true,
+    "hold_reason": "策略约束：未开工但保留原时段（非冻结）"
+   },
+   {
+    "job": "U",
+    "seq": 10,
+    "kind": "铣",
+    "min": 30,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 220,
+    "start_hhmm": "11:40",
+    "end": 250,
+    "end_hhmm": "12:10",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "U",
+    "seq": 20,
+    "kind": "车",
+    "min": 25,
+    "machine": "L2",
+    "worker": "P2",
+    "start": 250,
+    "start_hhmm": "12:10",
+    "end": 275,
+    "end_hhmm": "12:35",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   }
+  ],
+  "metrics": {
+   "per_job": {
+    "J1": {
+     "end": 180,
+     "end_hhmm": "11:00",
+     "due": 300,
+     "due_hhmm": "13:00",
+     "tardiness": 0,
+     "weight": 1,
+     "on_time": true
+    },
+    "J2": {
+     "end": 270,
+     "end_hhmm": "12:30",
+     "due": 220,
+     "due_hhmm": "11:40",
+     "tardiness": 50,
+     "weight": 2,
+     "on_time": false
+    },
+    "U": {
+     "end": 275,
+     "end_hhmm": "12:35",
+     "due": 180,
+     "due_hhmm": "11:00",
+     "tardiness": 95,
+     "weight": 4,
+     "on_time": false
+    }
+   },
+   "ends": {
+    "J1": 180,
+    "J2": 270,
+    "U": 275
+   },
+   "tardiness": {
+    "J1": 0,
+    "J2": 50,
+    "U": 95
+   },
+   "weighted_tardiness": 480.0,
+   "on_time": "1/3",
+   "on_time_num": 1,
+   "on_time_den": 3,
+   "first_start": {
+    "J1": 0,
+    "J2": 160,
+    "U": 220
+   },
+   "wait": {
+    "J1": 0,
+    "J2": 160,
+    "U": 100
+   },
+   "processing": {
+    "J1": 180,
+    "J2": 110,
+    "U": 55
+   },
+   "makespan": 275,
+   "makespan_hhmm": "12:35",
+   "ends_hhmm": {
+    "J1": "11:00",
+    "J2": "12:30",
+    "U": "12:35"
+   }
+  },
+  "changes": [],
+  "added": 2,
+  "frozen": [
+   "J1#10",
+   "J1#20"
+  ],
+  "held": [
+   "J1#30",
+   "J2#10",
+   "J2#20"
+  ],
+  "detail": "五条原有工序原位保留，仅给 U 两道找空档；J1#10/J1#20 冻结，其余三道为策略保留（held）"
+ },
+ "strategy_b": {
+  "rows": [
+   {
+    "job": "J1",
+    "seq": 10,
+    "kind": "车",
+    "min": 40,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 0,
+    "start_hhmm": "08:00",
+    "end": 40,
+    "end_hhmm": "08:40",
+    "frozen": true,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J1",
+    "seq": 20,
+    "kind": "铣",
+    "min": 120,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 40,
+    "start_hhmm": "08:40",
+    "end": 160,
+    "end_hhmm": "10:40",
+    "frozen": true,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J1",
+    "seq": 30,
+    "kind": "检",
+    "min": 20,
+    "machine": "Q1",
+    "worker": "P3",
+    "start": 160,
+    "start_hhmm": "10:40",
+    "end": 180,
+    "end_hhmm": "11:00",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "U",
+    "seq": 10,
+    "kind": "铣",
+    "min": 30,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 160,
+    "start_hhmm": "10:40",
+    "end": 190,
+    "end_hhmm": "11:10",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J2",
+    "seq": 10,
+    "kind": "铣",
+    "min": 60,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 190,
+    "start_hhmm": "11:10",
+    "end": 250,
+    "end_hhmm": "12:10",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "U",
+    "seq": 20,
+    "kind": "车",
+    "min": 25,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 190,
+    "start_hhmm": "11:10",
+    "end": 215,
+    "end_hhmm": "11:35",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J2",
+    "seq": 20,
+    "kind": "车",
+    "min": 50,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 250,
+    "start_hhmm": "12:10",
+    "end": 300,
+    "end_hhmm": "13:00",
+    "frozen": false,
+    "held": false,
+    "hold_reason": ""
+   }
+  ],
+  "metrics": {
+   "per_job": {
+    "J1": {
+     "end": 180,
+     "end_hhmm": "11:00",
+     "due": 300,
+     "due_hhmm": "13:00",
+     "tardiness": 0,
+     "weight": 1,
+     "on_time": true
+    },
+    "J2": {
+     "end": 300,
+     "end_hhmm": "13:00",
+     "due": 220,
+     "due_hhmm": "11:40",
+     "tardiness": 80,
+     "weight": 2,
+     "on_time": false
+    },
+    "U": {
+     "end": 215,
+     "end_hhmm": "11:35",
+     "due": 180,
+     "due_hhmm": "11:00",
+     "tardiness": 35,
+     "weight": 4,
+     "on_time": false
+    }
+   },
+   "ends": {
+    "J1": 180,
+    "J2": 300,
+    "U": 215
+   },
+   "tardiness": {
+    "J1": 0,
+    "J2": 80,
+    "U": 35
+   },
+   "weighted_tardiness": 300.0,
+   "on_time": "1/3",
+   "on_time_num": 1,
+   "on_time_den": 3,
+   "first_start": {
+    "J1": 0,
+    "J2": 190,
+    "U": 160
+   },
+   "wait": {
+    "J1": 0,
+    "J2": 190,
+    "U": 40
+   },
+   "processing": {
+    "J1": 180,
+    "J2": 110,
+    "U": 55
+   },
+   "makespan": 300,
+   "makespan_hhmm": "13:00",
+   "ends_hhmm": {
+    "J1": "11:00",
+    "J2": "13:00",
+    "U": "11:35"
+   }
+  },
+  "changes": [
+   {
+    "job": "J2",
+    "seq": 10,
+    "fields": [
+     "start",
+     "end"
+    ],
+    "from": {
+     "machine": "M1",
+     "worker": "P2",
+     "start": 160,
+     "end": 220
+    },
+    "to": {
+     "machine": "M1",
+     "worker": "P2",
+     "start": 190,
+     "end": 250
+    },
+    "shift_min": 30
+   },
+   {
+    "job": "J2",
+    "seq": 20,
+    "fields": [
+     "start",
+     "end"
+    ],
+    "from": {
+     "machine": "L1",
+     "worker": "P1",
+     "start": 220,
+     "end": 270
+    },
+    "to": {
+     "machine": "L1",
+     "worker": "P1",
+     "start": 250,
+     "end": 300
+    },
+    "shift_min": 30
+   }
+  ],
+  "added": 2,
+  "chosen": {
+   "order": "J1–U–J2",
+   "source": "枚举",
+   "weighted_tardiness": 300.0,
+   "changes": 2,
+   "makespan_hhmm": "13:00"
+  },
+  "candidates": [
+   {
+    "order": "J1–J2–U",
+    "source": "枚举",
+    "feasible": true,
+    "weighted_tardiness": 480.0,
+    "changes": 0,
+    "makespan": 275,
+    "makespan_hhmm": "12:35",
+    "u_end_hhmm": "12:35"
+   },
+   {
+    "order": "J1–U–J2",
+    "source": "枚举",
+    "feasible": true,
+    "weighted_tardiness": 300.0,
+    "changes": 2,
+    "makespan": 300,
+    "makespan_hhmm": "13:00",
+    "u_end_hhmm": "11:35"
+   },
+   {
+    "order": "J2–J1–U",
+    "source": "枚举",
+    "feasible": true,
+    "weighted_tardiness": 480.0,
+    "changes": 0,
+    "makespan": 275,
+    "makespan_hhmm": "12:35",
+    "u_end_hhmm": "12:35"
+   },
+   {
+    "order": "J2–U–J1",
+    "source": "枚举",
+    "feasible": true,
+    "weighted_tardiness": 480.0,
+    "changes": 0,
+    "makespan": 275,
+    "makespan_hhmm": "12:35",
+    "u_end_hhmm": "12:35"
+   },
+   {
+    "order": "U–J1–J2",
+    "source": "枚举",
+    "feasible": true,
+    "weighted_tardiness": 300.0,
+    "changes": 2,
+    "makespan": 300,
+    "makespan_hhmm": "13:00",
+    "u_end_hhmm": "11:35"
+   },
+   {
+    "order": "U–J2–J1",
+    "source": "枚举",
+    "feasible": true,
+    "weighted_tardiness": 300.0,
+    "changes": 2,
+    "makespan": 300,
+    "makespan_hhmm": "13:00",
+    "u_end_hhmm": "11:35"
+   },
+   {
+    "order": "保留原计划",
+    "source": "A 式解（对照）",
+    "feasible": true,
+    "weighted_tardiness": 480.0,
+    "changes": 0,
+    "makespan": 275,
+    "makespan_hhmm": "12:35",
+    "u_end_hhmm": "12:35"
+   }
+  ],
+  "frozen": [
+   {
+    "job": "J1",
+    "seq": 10,
+    "kind": "车",
+    "min": 40,
+    "machine": "L1",
+    "worker": "P1",
+    "start": 0,
+    "start_hhmm": "08:00",
+    "end": 40,
+    "end_hhmm": "08:40",
+    "frozen": true,
+    "held": false,
+    "hold_reason": ""
+   },
+   {
+    "job": "J1",
+    "seq": 20,
+    "kind": "铣",
+    "min": 120,
+    "machine": "M1",
+    "worker": "P2",
+    "start": 40,
+    "start_hhmm": "08:40",
+    "end": 160,
+    "end_hhmm": "10:40",
+    "frozen": true,
+    "held": false,
+    "hold_reason": ""
+   }
+  ]
+ },
+ "worker_control": {
+  "groups": [
+   {
+    "label": "对照 1 · P2 于 10:40 可用",
+    "machine": "M1",
+    "worker": "P2",
+    "start": 160,
+    "start_hhmm": "10:40",
+    "end": 190,
+    "end_hhmm": "11:10",
+    "idle_min": 0
+   },
+   {
+    "label": "对照 2 · P2 于 10:55 可用",
+    "machine": "M1",
+    "worker": "P2",
+    "start": 175,
+    "start_hhmm": "10:55",
+    "end": 205,
+    "end_hhmm": "11:25",
+    "idle_min": 15
+   }
+  ],
+  "start_diff_min": 15,
+  "shared_function": "_search()：与主流程同一函数（设备空档与人员空档求交后取满足长度的最早起点）；不经过 place_free() 的班次顺延循环，也不参与订单次序与指标计算",
+  "note": "单列，不计入主案例加权延期；不用于推断增人/增设备的投资收益。"
+ },
+ "weight_sweep": [
+  {
+   "w_U": 1,
+   "w_J2": 4,
+   "ratio": 0.25,
+   "chosen_order": "J1–J2–U",
+   "chosen_source": "枚举",
+   "weighted": 295.0,
+   "changes": 0,
+   "moved_J2": false,
+   "all": [
+    {
+     "order": "J1–J2–U",
+     "source": "枚举",
+     "weighted": 295.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J2–J1–U",
+     "source": "枚举",
+     "weighted": 295.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J2–U–J1",
+     "source": "枚举",
+     "weighted": 295.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "保留原计划",
+     "source": "A 式解（对照）",
+     "weighted": 295.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J1–U–J2",
+     "source": "枚举",
+     "weighted": 355.0,
+     "changes": 2,
+     "makespan": 300
+    },
+    {
+     "order": "U–J1–J2",
+     "source": "枚举",
+     "weighted": 355.0,
+     "changes": 2,
+     "makespan": 300
+    },
+    {
+     "order": "U–J2–J1",
+     "source": "枚举",
+     "weighted": 355.0,
+     "changes": 2,
+     "makespan": 300
+    }
+   ]
+  },
+  {
+   "w_U": 1,
+   "w_J2": 2,
+   "ratio": 0.5,
+   "chosen_order": "J1–J2–U",
+   "chosen_source": "枚举",
+   "weighted": 195.0,
+   "changes": 0,
+   "moved_J2": false,
+   "all": [
+    {
+     "order": "J1–J2–U",
+     "source": "枚举",
+     "weighted": 195.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J2–J1–U",
+     "source": "枚举",
+     "weighted": 195.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J2–U–J1",
+     "source": "枚举",
+     "weighted": 195.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "保留原计划",
+     "source": "A 式解（对照）",
+     "weighted": 195.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J1–U–J2",
+     "source": "枚举",
+     "weighted": 195.0,
+     "changes": 2,
+     "makespan": 300
+    },
+    {
+     "order": "U–J1–J2",
+     "source": "枚举",
+     "weighted": 195.0,
+     "changes": 2,
+     "makespan": 300
+    },
+    {
+     "order": "U–J2–J1",
+     "source": "枚举",
+     "weighted": 195.0,
+     "changes": 2,
+     "makespan": 300
+    }
+   ]
+  },
+  {
+   "w_U": 4,
+   "w_J2": 2,
+   "ratio": 2.0,
+   "chosen_order": "J1–U–J2",
+   "chosen_source": "枚举",
+   "weighted": 300.0,
+   "changes": 2,
+   "moved_J2": true,
+   "all": [
+    {
+     "order": "J1–U–J2",
+     "source": "枚举",
+     "weighted": 300.0,
+     "changes": 2,
+     "makespan": 300
+    },
+    {
+     "order": "U–J1–J2",
+     "source": "枚举",
+     "weighted": 300.0,
+     "changes": 2,
+     "makespan": 300
+    },
+    {
+     "order": "U–J2–J1",
+     "source": "枚举",
+     "weighted": 300.0,
+     "changes": 2,
+     "makespan": 300
+    },
+    {
+     "order": "J1–J2–U",
+     "source": "枚举",
+     "weighted": 480.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J2–J1–U",
+     "source": "枚举",
+     "weighted": 480.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "J2–U–J1",
+     "source": "枚举",
+     "weighted": 480.0,
+     "changes": 0,
+     "makespan": 275
+    },
+    {
+     "order": "保留原计划",
+     "source": "A 式解（对照）",
+     "weighted": 480.0,
+     "changes": 0,
+     "makespan": 275
+    }
+   ]
+  }
+ ],
+ "boundary_cases": [
+  {
+   "case": "最早 15:50、持续 10 分钟",
+   "expect": "当日 15:50—16:00 完成，落在首日班次窗口内",
+   "got": {
+    "start": 470,
+    "start_hhmm": "15:50",
+    "end": 480,
+    "end_hhmm": "16:00"
+   },
+   "shift_problems": []
+  },
+  {
+   "case": "最早 15:50、持续 30 分钟",
+   "expect": "首日塞不下，顺延至次日 08:00—08:30（1440—1470）",
+   "got": {
+    "start": 1440,
+    "start_hhmm": "次日 08:00",
+    "end": 1470,
+    "end_hhmm": "次日 08:30"
+   },
+   "shift_problems": []
+  },
+  {
+   "case": "持续 481 分钟",
+   "expect": "判不可排，并给出原因",
+   "got": null,
+   "reason": "持续时间 481 分钟 > 单班容量 480 分钟：不可中断工序无法排入任何单班窗口，判不可排"
+  },
+  {
+   "case": "人工构造首日 16:00—16:30 记录",
+   "expect": "被班次校验检出（越出首日班次窗口）",
+   "got": {
+    "start": 480,
+    "start_hhmm": "16:00",
+    "end": 510,
+    "end_hhmm": "16:30"
+   },
+   "shift_problems": [
+    "边界4 边界#10 越出班次：[16:00,16:30] 不在班次窗口 [08:00,16:00] 内"
+   ]
+  }
+ ],
+ "negative_cases": [
+  {
+   "case": "负例1 工序号 10→11",
+   "expects": [
+    "J1 缺工序 #10",
+    "J1 多余工序号 #11"
+   ],
+   "problems": [
+    "负例1 工序号 10→11 J1 缺工序 #10（车 40 分钟）",
+    "负例1 工序号 10→11 J1 多余工序号 #11（工艺路线无此道）"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "case": "负例2 工序号 30→20（重复）",
+   "expects": [
+    "工序号重复",
+    "J1 缺工序 #30"
+   ],
+   "problems": [
+    "负例2 工序号 30→20（重复） 工序号重复：J1#20",
+    "负例2 工序号 30→20（重复） J1 缺工序 #30（检 20 分钟）",
+    "负例2 工序号 30→20（重复） J1#20 工序类型 检 ≠ 路线 铣",
+    "负例2 工序号 30→20（重复） J1#20 规定 20 ≠ 路线 120 分钟",
+    "负例2 工序号 30→20（重复） J1#20 实际占用 20 ≠ 路线 120 分钟"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  },
+  {
+   "case": "负例3 J1#10/#20 规定工时互换（总 160 不变）",
+   "expects": [
+    "J1#10 规定 120 ≠ 路线 40",
+    "J1#20 规定 40 ≠ 路线 120"
+   ],
+   "problems": [
+    "负例3 J1#10/#20 规定工时互换（总 160 不变） J1#10 持续 40 ≠ 120",
+    "负例3 J1#10/#20 规定工时互换（总 160 不变） J1#20 持续 120 ≠ 40",
+    "负例3 J1#10/#20 规定工时互换（总 160 不变） J1#10 规定 120 ≠ 路线 40 分钟",
+    "负例3 J1#10/#20 规定工时互换（总 160 不变） J1#20 规定 40 ≠ 路线 120 分钟"
+   ],
+   "missing": [],
+   "unexpected": [],
+   "ok": true
+  }
+ ],
+ "checks": {
+  "baseline": [],
+  "strategy_a": [],
+  "strategy_b": [],
+  "strategy_a_immutable": [],
+  "strategy_b_pool_has_A": [],
+  "invariant_B_le_A": [],
+  "frozen_marking": [],
+  "boundary_cases": [],
+  "negative_injections": [],
+  "hand_calc": []
+ },
+ "hand_calc": {
+  "baseline": {
+   "wait": "不适用",
+   "tardiness": "不适用",
+   "u_end": "不适用",
+   "j2_tardiness": 50,
+   "weighted": 100,
+   "on_time": "1/2",
+   "changes": "不适用",
+   "added": 0,
+   "makespan": "12:30"
+  },
+  "strategy_a": {
+   "wait": 100,
+   "tardiness": 95,
+   "u_end": "12:35",
+   "j2_tardiness": 50,
+   "weighted": 480,
+   "on_time": "1/3",
+   "changes": 0,
+   "added": 2,
+   "makespan": "12:35"
+  },
+  "strategy_b": {
+   "wait": 40,
+   "tardiness": 35,
+   "u_end": "11:35",
+   "j2_tardiness": 80,
+   "weighted": 300,
+   "on_time": "1/3",
+   "changes": 2,
+   "added": 2,
+   "makespan": "13:00"
+  }
+ },
+ "checks_ok": true,
+ "utilization": {
+  "baseline": {
+   "L1": {
+    "load_min": 90,
+    "util": 0.1875
+   },
+   "L2": {
+    "load_min": 0,
+    "util": 0.0
+   },
+   "M1": {
+    "load_min": 180,
+    "util": 0.375
+   },
+   "Q1": {
+    "load_min": 20,
+    "util": 0.0417
+   }
+  },
+  "strategy_a": {
+   "L1": {
+    "load_min": 90,
+    "util": 0.1875
+   },
+   "L2": {
+    "load_min": 25,
+    "util": 0.0521
+   },
+   "M1": {
+    "load_min": 210,
+    "util": 0.4375
+   },
+   "Q1": {
+    "load_min": 20,
+    "util": 0.0417
+   }
+  },
+  "strategy_b": {
+   "L1": {
+    "load_min": 115,
+    "util": 0.2396
+   },
+   "L2": {
+    "load_min": 0,
+    "util": 0.0
+   },
+   "M1": {
+    "load_min": 210,
+    "util": 0.4375
+   },
+   "Q1": {
+    "load_min": 20,
+    "util": 0.0417
+   }
+  }
+ },
+ "machine_load": {
+  "baseline": {
+   "L1": 90,
+   "L2": 0,
+   "M1": 180,
+   "Q1": 20
+  },
+  "strategy_a": {
+   "L1": 90,
+   "L2": 25,
+   "M1": 210,
+   "Q1": 20
+  },
+  "strategy_b": {
+   "L1": 115,
+   "L2": 0,
+   "M1": 210,
+   "Q1": 20
+  }
+ },
+ "deltas": {
+  "u_advance_vs_A_min": 60,
+  "makespan_vs_A_min": 25,
+  "makespan_vs_baseline_min": 30,
+  "j2_extra_tardiness_vs_baseline_min": 30,
+  "weighted_gain_vs_A": 180.0
+ },
+ "repeatable": true
+}

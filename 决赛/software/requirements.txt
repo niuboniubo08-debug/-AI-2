@@ -1,0 +1,16 @@
+# 决赛第 1 步实测环境（Windows / Python 3.12.10）
+# 运行：.\.venv\Scripts\python.exe .\决赛\software\run_step1.py
+ortools==9.15.6755
+
+# 决赛第 02a 步新增（实测已装，企业环境无需重装）
+# 安装：.\.venv\Scripts\python.exe -m pip install openpyxl==3.1.5
+openpyxl==3.1.5
+
+# 决赛第 04 步新增：读 .xls 设备清单（openpyxl 不支持 .xls）
+# 安装：.\.venv\Scripts\python.exe -m pip install xlrd==2.0.2
+xlrd==2.0.2
+
+# 决赛第 09a 步新增：计划员工作台（Streamlit 1.68.0 与现有 ortools/pandas/protobuf 兼容）
+# 安装：.\.venv\Scripts\python.exe -m pip install streamlit==1.68.0
+# 运行：.\.venv\Scripts\python.exe -m streamlit run .\决赛\software\app.py --server.address 127.0.0.1 --server.port 8501
+streamlit==1.68.0

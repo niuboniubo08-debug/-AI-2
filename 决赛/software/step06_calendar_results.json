@@ -1,0 +1,478 @@
+{
+  "meta": {
+    "step": "决赛第 06 步 · 排程内核支持设备与人员可用时段",
+    "generated_at": "2026-12-16 13:21:44",
+    "synthetic_data": true,
+    "notice": "全部为合成数据：工单 J1/J2、设备 M1–M3、人员 W1/W2 均为虚构；本步不读取企业工作簿，不推断真实班次/停机/在岗时段。",
+    "calendar_axis": "首日 08:00 = 0；半开区间 [开始, 结束)；第 k 班窗口 = [k*1440, k*1440+480)",
+    "availability_schema": {
+      "machines": {
+        "M1": "[[start, end), ...]"
+      },
+      "workers": {
+        "W1": "[[start, end), ...]"
+      }
+    },
+    "solver_params": {
+      "time_limit": 30.0,
+      "stage2_time_limit": 10.0,
+      "seed": 0,
+      "workers": 8
+    },
+    "python": "3.12.10",
+    "ortools": "9.15.6755",
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "snapshot_base": {
+    "orders": {
+      "J1": {
+        "arrive": 0,
+        "ready": 0,
+        "due": 600,
+        "weight": 3,
+        "ops": [
+          {
+            "seq": 10,
+            "kind": "铣",
+            "min": 120
+          },
+          {
+            "seq": 20,
+            "kind": "钻",
+            "min": 60
+          }
+        ]
+      },
+      "J2": {
+        "arrive": 0,
+        "ready": 0,
+        "due": 900,
+        "weight": 1,
+        "ops": [
+          {
+            "seq": 10,
+            "kind": "铣",
+            "min": 180
+          },
+          {
+            "seq": 20,
+            "kind": "钻",
+            "min": 90
+          }
+        ]
+      }
+    },
+    "machines": {
+      "铣": [
+        "M1",
+        "M2"
+      ],
+      "钻": [
+        "M3"
+      ]
+    },
+    "workers": {
+      "W1": [
+        "铣",
+        "钻"
+      ],
+      "W2": [
+        "铣"
+      ]
+    },
+    "shift": {
+      "day": 480,
+      "span": 1440,
+      "days": 2
+    },
+    "event_at": 0
+  },
+  "snapshot_calendar": {
+    "machines": {
+      "M1": [
+        [
+          0,
+          480
+        ]
+      ],
+      "M2": [
+        [
+          0,
+          960
+        ]
+      ],
+      "M3": [
+        [
+          300,
+          900
+        ]
+      ]
+    },
+    "workers": {
+      "W1": [
+        [
+          0,
+          960
+        ]
+      ],
+      "W2": [
+        [
+          0,
+          960
+        ]
+      ]
+    }
+  },
+  "case_a_calendar_vs_plain": {
+    "what": "同一合成工单，无日历 vs 有资源日历（M3 于 300 分钟才对钻工序开放）",
+    "plain": {
+      "status": "OPTIMAL",
+      "status_zh": "最优",
+      "weighted_tardiness": 0,
+      "makespan_hhmm": "12:30",
+      "rows": [
+        {
+          "job": "J1",
+          "seq": 10,
+          "kind": "铣",
+          "min": 120,
+          "machine": "M2",
+          "worker": "W1",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 120,
+          "end_hhmm": "10:00",
+          "frozen": false
+        },
+        {
+          "job": "J2",
+          "seq": 10,
+          "kind": "铣",
+          "min": 180,
+          "machine": "M1",
+          "worker": "W2",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 180,
+          "end_hhmm": "11:00",
+          "frozen": false
+        },
+        {
+          "job": "J1",
+          "seq": 20,
+          "kind": "钻",
+          "min": 60,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 120,
+          "start_hhmm": "10:00",
+          "end": 180,
+          "end_hhmm": "11:00",
+          "frozen": false
+        },
+        {
+          "job": "J2",
+          "seq": 20,
+          "kind": "钻",
+          "min": 90,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 180,
+          "start_hhmm": "11:00",
+          "end": 270,
+          "end_hhmm": "12:30",
+          "frozen": false
+        }
+      ],
+      "validate": []
+    },
+    "calendar": {
+      "status": "OPTIMAL",
+      "status_zh": "最优",
+      "weighted_tardiness": 0,
+      "makespan_hhmm": "15:30",
+      "rows": [
+        {
+          "job": "J2",
+          "seq": 10,
+          "kind": "铣",
+          "min": 180,
+          "machine": "M2",
+          "worker": "W2",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 180,
+          "end_hhmm": "11:00",
+          "frozen": false
+        },
+        {
+          "job": "J1",
+          "seq": 10,
+          "kind": "铣",
+          "min": 120,
+          "machine": "M2",
+          "worker": "W2",
+          "start": 180,
+          "start_hhmm": "11:00",
+          "end": 300,
+          "end_hhmm": "13:00",
+          "frozen": false
+        },
+        {
+          "job": "J2",
+          "seq": 20,
+          "kind": "钻",
+          "min": 90,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 300,
+          "start_hhmm": "13:00",
+          "end": 390,
+          "end_hhmm": "14:30",
+          "frozen": false
+        },
+        {
+          "job": "J1",
+          "seq": 20,
+          "kind": "钻",
+          "min": 60,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 390,
+          "start_hhmm": "14:30",
+          "end": 450,
+          "end_hhmm": "15:30",
+          "frozen": false
+        }
+      ],
+      "validate": []
+    },
+    "delayed_op": {
+      "job": "J1",
+      "seq": 20,
+      "kind": "钻",
+      "plain_start": 120,
+      "calendar_start": 390,
+      "delay_min": 270,
+      "machine": "M3",
+      "reason": "设备 M3 的可用区间从 300 分钟开始，钻工序无法整段落在更早的窗口"
+    },
+    "calendar_ops": [
+      {
+        "job": "J2",
+        "seq": 20,
+        "machine": "M3",
+        "worker": "W1",
+        "start": 300,
+        "end": 390
+      },
+      {
+        "job": "J1",
+        "seq": 20,
+        "machine": "M3",
+        "worker": "W1",
+        "start": 390,
+        "end": 450
+      }
+    ]
+  },
+  "case_b_legacy_snapshot": {
+    "what": "不带 availability 的旧快照仍走全局班次路径，复现第 01 步候选 C",
+    "status": "OPTIMAL",
+    "status_zh": "最优",
+    "weighted_tardiness": 300,
+    "makespan_hhmm": "13:00",
+    "ref_weighted_tardiness": 300,
+    "ref_makespan_hhmm": "13:00",
+    "rows_match_step1": true,
+    "rows_now": [
+      {
+        "job": "J1",
+        "seq": 10,
+        "kind": "车",
+        "min": 40,
+        "machine": "L1",
+        "worker": "P1",
+        "start": 0,
+        "start_hhmm": "08:00",
+        "end": 40,
+        "end_hhmm": "08:40",
+        "frozen": true
+      },
+      {
+        "job": "J1",
+        "seq": 20,
+        "kind": "铣",
+        "min": 120,
+        "machine": "M1",
+        "worker": "P2",
+        "start": 40,
+        "start_hhmm": "08:40",
+        "end": 160,
+        "end_hhmm": "10:40",
+        "frozen": true
+      },
+      {
+        "job": "J1",
+        "seq": 30,
+        "kind": "检",
+        "min": 20,
+        "machine": "Q1",
+        "worker": "P3",
+        "start": 160,
+        "start_hhmm": "10:40",
+        "end": 180,
+        "end_hhmm": "11:00",
+        "frozen": false
+      },
+      {
+        "job": "U",
+        "seq": 10,
+        "kind": "铣",
+        "min": 30,
+        "machine": "M1",
+        "worker": "P2",
+        "start": 160,
+        "start_hhmm": "10:40",
+        "end": 190,
+        "end_hhmm": "11:10",
+        "frozen": false
+      },
+      {
+        "job": "J2",
+        "seq": 10,
+        "kind": "铣",
+        "min": 60,
+        "machine": "M1",
+        "worker": "P2",
+        "start": 190,
+        "start_hhmm": "11:10",
+        "end": 250,
+        "end_hhmm": "12:10",
+        "frozen": false
+      },
+      {
+        "job": "U",
+        "seq": 20,
+        "kind": "车",
+        "min": 25,
+        "machine": "L1",
+        "worker": "P1",
+        "start": 190,
+        "start_hhmm": "11:10",
+        "end": 215,
+        "end_hhmm": "11:35",
+        "frozen": false
+      },
+      {
+        "job": "J2",
+        "seq": 20,
+        "kind": "车",
+        "min": 50,
+        "machine": "L1",
+        "worker": "P1",
+        "start": 250,
+        "start_hhmm": "12:10",
+        "end": 300,
+        "end_hhmm": "13:00",
+        "frozen": false
+      }
+    ],
+    "validate": [],
+    "ref_path": "D:\\精密加工AI智能排产与进度管控系统2\\决赛\\software\\step1_results.json",
+    "ref_found": true
+  },
+  "case_c_frozen_violation": {
+    "what": "冻结工序 J1#20 固定在 120–180 分钟，但 M3 从 300 分钟才可用",
+    "status": "INFEASIBLE",
+    "status_zh": "不可行",
+    "rows": [],
+    "note": "无可行解：班次/资源/冻结/前后序在该窗口内不可同时满足",
+    "validate_problems": [
+      "C 冻结工序 J1#20 落在设备 M3 不可用时段：占用 [10:00,11:00]，可用 [13:00,23:00]",
+      "C J1 前后序：#10 未完 #20 已开"
+    ],
+    "validate_hits_on_frozen": [
+      "C 冻结工序 J1#20 落在设备 M3 不可用时段：占用 [10:00,11:00]，可用 [13:00,23:00]"
+    ]
+  },
+  "case_d_input_errors": {
+    "what": "日历输入错误的快照校验",
+    "variants": [
+      {
+        "case": "结束不晚于开始",
+        "problems": [
+          "availability.machines.M1[0] 结束 300 不晚于开始 300"
+        ],
+        "reported": true,
+        "first": "availability.machines.M1[0] 结束 300 不晚于开始 300"
+      },
+      {
+        "case": "非整数边界",
+        "problems": [
+          "availability.machines.M1[0] 边界必须为整数分钟：0.5, 120"
+        ],
+        "reported": true,
+        "first": "availability.machines.M1[0] 边界必须为整数分钟：0.5, 120"
+      },
+      {
+        "case": "超出排程窗口",
+        "problems": [
+          "availability.machines.M1[0] [0, 5000) 超出排程窗口 [0, 2880)"
+        ],
+        "reported": true,
+        "first": "availability.machines.M1[0] [0, 5000) 超出排程窗口 [0, 2880)"
+      },
+      {
+        "case": "区间重叠",
+        "problems": [
+          "availability.machines.M1[1] [100, 300) 与前一区间重叠（前段止于 200）"
+        ],
+        "reported": true,
+        "first": "availability.machines.M1[1] [100, 300) 与前一区间重叠（前段止于 200）"
+      },
+      {
+        "case": "空区间",
+        "problems": [
+          "availability.machines.M2 为空区间：给出 availability 后每项资源至少要有一个可用区间"
+        ],
+        "reported": true,
+        "first": "availability.machines.M2 为空区间：给出 availability 后每项资源至少要有一个可用区间"
+      },
+      {
+        "case": "未知资源",
+        "problems": [
+          "availability.machines.M9 不是快照中的设备，无法绑定可用时段"
+        ],
+        "reported": true,
+        "first": "availability.machines.M9 不是快照中的设备，无法绑定可用时段"
+      }
+    ],
+    "all_reported": true
+  },
+  "case_e_unlisted_resource": {
+    "what": "给出 availability 但漏列钻工序设备 M3：视为无可用时段，不回退全天可用",
+    "snapshot_problems": [],
+    "status": "INFEASIBLE",
+    "status_zh": "不可行",
+    "note": "无可行解：班次/资源/冻结/前后序在该窗口内不可同时满足",
+    "rows": 0
+  },
+  "checks": {
+    "a_plain_feasible": true,
+    "a_calendar_feasible": true,
+    "a_validate_clean": true,
+    "a_delay_from_calendar": true,
+    "a_all_drill_after_300": true,
+    "b_old_snapshot_feasible": true,
+    "b_reproduce_step1_rows": true,
+    "b_weighted_equal": true,
+    "b_validate_clean": true,
+    "c_infeasible_preserved": true,
+    "c_validate_reports_resource": true,
+    "d_all_input_errors_reported": true,
+    "e_unlisted_means_unavailable": true,
+    "snapshot_still_valid_without_calendar": true
+  },
+  "checks_ok": true
+}

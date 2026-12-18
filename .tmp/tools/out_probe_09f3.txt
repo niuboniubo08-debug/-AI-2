@@ -1,0 +1,60 @@
+﻿==============================================================================
+A · M3 11:00 开放，W1 12:00 返岗
+  [原计划] usable=True status=OPTIMAL opt=True problems=0
+      jobs: J1 13:00/60; J2 14:30/60 | on_time=0/2 wt=240.0 makespan=14:30(390)
+      load.ok=True M4={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []} W3={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []}
+      row J1#10 铣 M1/W1 08:00-10:00 frozen=True
+      row J2#10 铣 M2/W2 08:00-11:00 frozen=True
+      row J1#20 钻 M3/W1 12:00-13:00 frozen=False
+      row J2#20 钻 M3/W1 13:00-14:30 frozen=False
+  eligible 钻: machines=['M3', 'M4'] workers=['W1', 'W3']
+  in window: machines M1:[(180, 240)], M2:[(180, 240)], M3:[(180, 240)], M4:[] | workers W1:[], W2:[(180, 240)], W3:[]
+  [仅借设备] usable=True status=OPTIMAL opt=True problems=0
+      jobs: J1 13:00/60; J2 14:30/60 | on_time=0/2 wt=240.0 makespan=14:30(390)
+      load.ok=True M4={'calendar_listed': True, 'open': True, 'capacity_min': 60, 'used_min': 0, 'ops': []} W3={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []}
+      row J1#10 铣 M1/W1 08:00-10:00 frozen=True
+      row J2#10 铣 M2/W2 08:00-11:00 frozen=True
+      row J1#20 钻 M3/W1 12:00-13:00 frozen=False
+      row J2#20 钻 M3/W1 13:00-14:30 frozen=False
+      compare: changed=0 wt_red=0.0 mk_adv=0 jobs=J1 adv=0; J2 adv=0
+  [仅借人员] usable=True status=OPTIMAL opt=True problems=0
+      jobs: J1 12:00/0; J2 13:30/0 | on_time=2/2 wt=0.0 makespan=13:30(330)
+      load.ok=True M4={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []} W3={'calendar_listed': True, 'open': True, 'capacity_min': 60, 'used_min': 60, 'ops': [('J1', 20)]}
+      row J1#10 铣 M1/W1 08:00-10:00 frozen=True
+      row J2#10 铣 M2/W2 08:00-11:00 frozen=True
+      row J1#20 钻 M3/W3 11:00-12:00 frozen=False
+      row J2#20 钻 M3/W1 12:00-13:30 frozen=False
+      compare: changed=2 wt_red=240.0 mk_adv=60 jobs=J1 adv=60; J2 adv=60
+        move J1#20 fields=['worker', 'start', 'end'] from={'machine': 'M3', 'worker': 'W1', 'start': 240, 'end': 300} to={'machine': 'M3', 'worker': 'W3', 'start': 180, 'end': 240}
+        move J2#20 fields=['start', 'end'] from={'machine': 'M3', 'worker': 'W1', 'start': 300, 'end': 390} to={'machine': 'M3', 'worker': 'W1', 'start': 240, 'end': 330}
+  base frozen: [('J1', 10, 'M1', 'W1', '08:00', '10:00'), ('J2', 10, 'M2', 'W2', '08:00', '11:00')]
+==============================================================================
+B · M3 13:00 开放，W1 在岗
+  [原计划] usable=True status=OPTIMAL opt=True problems=0
+      jobs: J1 14:00/120; J2 15:30/60 | on_time=0/2 wt=420.0 makespan=15:30(450)
+      load.ok=True M4={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []} W3={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []}
+      row J1#10 铣 M1/W1 08:00-10:00 frozen=True
+      row J2#10 铣 M2/W2 08:00-11:00 frozen=True
+      row J1#20 钻 M3/W1 13:00-14:00 frozen=False
+      row J2#20 钻 M3/W1 14:00-15:30 frozen=False
+  eligible 钻: machines=['M3', 'M4'] workers=['W1', 'W3']
+  in window: machines M1:[(180, 240)], M2:[(180, 240)], M3:[], M4:[] | workers W1:[(180, 240)], W2:[(180, 240)], W3:[]
+  [仅借设备] usable=True status=OPTIMAL opt=True problems=0
+      jobs: J1 12:00/0; J2 14:30/0 | on_time=2/2 wt=0.0 makespan=14:30(390)
+      load.ok=True M4={'calendar_listed': True, 'open': True, 'capacity_min': 60, 'used_min': 60, 'ops': [('J1', 20)]} W3={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []}
+      row J1#10 铣 M1/W1 08:00-10:00 frozen=True
+      row J2#10 铣 M2/W2 08:00-11:00 frozen=True
+      row J1#20 钻 M4/W1 11:00-12:00 frozen=False
+      row J2#20 钻 M3/W1 13:00-14:30 frozen=False
+      compare: changed=2 wt_red=420.0 mk_adv=60 jobs=J1 adv=120; J2 adv=60
+        move J1#20 fields=['machine', 'start', 'end'] from={'machine': 'M3', 'worker': 'W1', 'start': 300, 'end': 360} to={'machine': 'M4', 'worker': 'W1', 'start': 180, 'end': 240}
+        move J2#20 fields=['start', 'end'] from={'machine': 'M3', 'worker': 'W1', 'start': 360, 'end': 450} to={'machine': 'M3', 'worker': 'W1', 'start': 300, 'end': 390}
+  [仅借人员] usable=True status=OPTIMAL opt=True problems=0
+      jobs: J1 14:00/120; J2 15:30/60 | on_time=0/2 wt=420.0 makespan=15:30(450)
+      load.ok=True M4={'calendar_listed': False, 'open': False, 'capacity_min': 0, 'used_min': 0, 'ops': []} W3={'calendar_listed': True, 'open': True, 'capacity_min': 60, 'used_min': 0, 'ops': []}
+      row J1#10 铣 M1/W1 08:00-10:00 frozen=True
+      row J2#10 铣 M2/W2 08:00-11:00 frozen=True
+      row J1#20 钻 M3/W1 13:00-14:00 frozen=False
+      row J2#20 钻 M3/W1 14:00-15:30 frozen=False
+      compare: changed=0 wt_red=0.0 mk_adv=0 jobs=J1 adv=0; J2 adv=0
+  base frozen: [('J1', 10, 'M1', 'W1', '08:00', '10:00'), ('J2', 10, 'M2', 'W2', '08:00', '11:00')]

@@ -1,0 +1,124 @@
+{
+ "meta": {
+  "step": "决赛第 03 步",
+  "kind": "模拟案例",
+  "unit": "分钟",
+  "formula": "工序剩余工时 = 剩余准备分钟 + 剩余件数 × 单件分钟",
+  "generated_at": "2026-12-16 11:02",
+  "note": "模拟数据，仅用于演示计算流程，不含企业编号/图号/客户信息"
+ },
+ "summary": {
+  "口径": "工序剩余工时 = 剩余准备分钟 + 剩余件数 × 单件分钟",
+  "单位": "分钟",
+  "工单数": 2,
+  "工序数": 6,
+  "可完整估算工单": 1,
+  "无法完整估算工单": 1,
+  "可估算工序": 5,
+  "缺字段工序": 1,
+  "已知工时合计（分钟）": 1174.0,
+  "已知工时合计（小时）": 19.57,
+  "缺失字段分布": {
+   "单件分钟": 1
+  }
+ },
+ "orders": [
+  {
+   "order": "甲",
+   "state": "可估算",
+   "op_count": 3,
+   "known_minutes": 1005.0,
+   "known_hours": 16.75,
+   "total_minutes": 1005.0,
+   "total_hours": 16.75,
+   "missing_fields": {},
+   "ops": [
+    {
+     "seq": 1,
+     "op": "车",
+     "remain_qty": 40,
+     "setup_min": 30,
+     "unit_min": 8,
+     "minutes": 350.0,
+     "hours": 5.83,
+     "state": "可估算",
+     "missing": []
+    },
+    {
+     "seq": 2,
+     "op": "铣",
+     "remain_qty": 40,
+     "setup_min": 45,
+     "unit_min": 12,
+     "minutes": 525.0,
+     "hours": 8.75,
+     "state": "可估算",
+     "missing": []
+    },
+    {
+     "seq": 3,
+     "op": "钳",
+     "remain_qty": 40,
+     "setup_min": 10,
+     "unit_min": 3,
+     "minutes": 130.0,
+     "hours": 2.17,
+     "state": "可估算",
+     "missing": []
+    }
+   ]
+  },
+  {
+   "order": "乙",
+   "state": "无法完整估算",
+   "op_count": 3,
+   "known_minutes": 169.0,
+   "known_hours": 2.82,
+   "total_minutes": null,
+   "total_hours": null,
+   "missing_fields": {
+    "单件分钟": 1
+   },
+   "ops": [
+    {
+     "seq": 1,
+     "op": "车",
+     "remain_qty": 12,
+     "setup_min": 20,
+     "unit_min": 10,
+     "minutes": 140.0,
+     "hours": 2.33,
+     "state": "可估算",
+     "missing": []
+    },
+    {
+     "seq": 2,
+     "op": "磨",
+     "remain_qty": 12,
+     "setup_min": 25,
+     "unit_min": null,
+     "minutes": null,
+     "hours": null,
+     "state": "无法完整估算",
+     "missing": [
+      {
+       "field": "单件分钟",
+       "reason": "缺失"
+      }
+     ]
+    },
+    {
+     "seq": 3,
+     "op": "检",
+     "remain_qty": 12,
+     "setup_min": 5,
+     "unit_min": 2,
+     "minutes": 29.0,
+     "hours": 0.48,
+     "state": "可估算",
+     "missing": []
+    }
+   ]
+  }
+ ]
+}

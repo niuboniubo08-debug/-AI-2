@@ -1,0 +1,859 @@
+{
+  "meta": {
+    "step": "决赛第 08a 步 · 备用设备调配与交期对比",
+    "generated_at": "2026-12-16 13:21:45",
+    "synthetic_data": true,
+    "notice": "合成案例，交期按末道工序预计完工核算；不读企业工作簿，不用第 05 步候选关系",
+    "source": "run_step06.snap_with(CAL) 的深拷贝 + 本步常量（event_at=150, due J1=240/J2=390, 备用机 M4 入合格钻床列表）",
+    "calendar_axis": "首日 08:00 = 0；半开区间；第 k 班窗口 = [k*1440, k*1440+480)",
+    "event_at": 150,
+    "event_at_hhmm": "10:30",
+    "due": {
+      "J1": 240,
+      "J2": 390
+    },
+    "solver_params": {
+      "workers": 1,
+      "seed": 0,
+      "time_limit": 30.0,
+      "stage2_time_limit": 10.0
+    },
+    "weights": {
+      "J1": 3,
+      "J2": 1
+    },
+    "python": "3.12.10",
+    "ortools": "9.15.6755"
+  },
+  "inputs": {
+    "base_snapshot": {
+      "machines": {
+        "铣": [
+          "M1",
+          "M2"
+        ],
+        "钻": [
+          "M3",
+          "M4"
+        ]
+      },
+      "workers": {
+        "W1": [
+          "铣",
+          "钻"
+        ],
+        "W2": [
+          "铣"
+        ]
+      },
+      "shift": {
+        "day": 480,
+        "span": 1440,
+        "days": 2
+      },
+      "event_at": 150
+    },
+    "base_availability": {
+      "machines": {
+        "M1": [
+          [
+            0,
+            480
+          ]
+        ],
+        "M2": [
+          [
+            0,
+            960
+          ]
+        ],
+        "M3": [
+          [
+            300,
+            900
+          ]
+        ]
+      },
+      "workers": {
+        "W1": [
+          [
+            0,
+            960
+          ]
+        ],
+        "W2": [
+          [
+            0,
+            960
+          ]
+        ]
+      }
+    },
+    "orders": {
+      "J1": {
+        "due": 240,
+        "weight": 3
+      },
+      "J2": {
+        "due": 390,
+        "weight": 1
+      }
+    },
+    "frozen_rows": [
+      {
+        "job": "J1",
+        "seq": 10,
+        "kind": "铣",
+        "min": 120,
+        "machine": "M1",
+        "worker": "W1",
+        "start": 0,
+        "end": 120,
+        "frozen": true,
+        "note": "已完成",
+        "start_hhmm": "08:00",
+        "end_hhmm": "10:00"
+      },
+      {
+        "job": "J2",
+        "seq": 10,
+        "kind": "铣",
+        "min": 180,
+        "machine": "M2",
+        "worker": "W2",
+        "start": 0,
+        "end": 180,
+        "frozen": true,
+        "note": "正在进行",
+        "start_hhmm": "08:00",
+        "end_hhmm": "11:00"
+      }
+    ],
+    "candidates": [
+      {
+        "label": "M4 开放 11:00–12:00",
+        "availability.machines.M4": [
+          [
+            180,
+            240
+          ]
+        ]
+      },
+      {
+        "label": "M4 开放 11:00–11:50",
+        "availability.machines.M4": [
+          [
+            180,
+            230
+          ]
+        ]
+      }
+    ],
+    "input_diff": "基准 availability.machines 省略 M4（备用机未开放）；候选仅把 availability.machines.M4 设为 [[180,240]] / [[180,230]]，其余输入完全一致"
+  },
+  "plans": [
+    {
+      "label": "基准（M4 未开放）",
+      "m4_window": null,
+      "state": {
+        "usable": true,
+        "status": "OPTIMAL",
+        "status_zh": "最优",
+        "optimal_proven": true,
+        "problems": [],
+        "reason": "",
+        "row_count": 4
+      },
+      "rows": [
+        {
+          "job": "J1",
+          "seq": 10,
+          "kind": "铣",
+          "min": 120,
+          "machine": "M1",
+          "worker": "W1",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 120,
+          "end_hhmm": "10:00",
+          "frozen": true
+        },
+        {
+          "job": "J2",
+          "seq": 10,
+          "kind": "铣",
+          "min": 180,
+          "machine": "M2",
+          "worker": "W2",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 180,
+          "end_hhmm": "11:00",
+          "frozen": true
+        },
+        {
+          "job": "J1",
+          "seq": 20,
+          "kind": "钻",
+          "min": 60,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 300,
+          "start_hhmm": "13:00",
+          "end": 360,
+          "end_hhmm": "14:00",
+          "frozen": false
+        },
+        {
+          "job": "J2",
+          "seq": 20,
+          "kind": "钻",
+          "min": 90,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 360,
+          "start_hhmm": "14:00",
+          "end": 450,
+          "end_hhmm": "15:30",
+          "frozen": false
+        }
+      ],
+      "metrics": {
+        "per_job": {
+          "J1": {
+            "due": 240,
+            "due_hhmm": "12:00",
+            "end": 360,
+            "end_hhmm": "14:00",
+            "tardiness": 120,
+            "on_time": false
+          },
+          "J2": {
+            "due": 390,
+            "due_hhmm": "14:30",
+            "end": 450,
+            "end_hhmm": "15:30",
+            "tardiness": 60,
+            "on_time": false
+          }
+        },
+        "on_time": "0/2",
+        "on_time_num": 0,
+        "on_time_den": 2,
+        "weighted_tardiness": 420.0,
+        "makespan": 450,
+        "makespan_hhmm": "15:30"
+      },
+      "load": {
+        "ok": true,
+        "reason": "",
+        "machines": {
+          "M3": {
+            "calendar_listed": true,
+            "open": true,
+            "capacity_min": 180,
+            "used_min": 150,
+            "free_min": 30,
+            "load_pct": "83.33%",
+            "load_rate": 0.8333,
+            "ops": [
+              [
+                "J1",
+                20
+              ],
+              [
+                "J2",
+                20
+              ]
+            ]
+          },
+          "M4": {
+            "calendar_listed": false,
+            "open": false,
+            "capacity_min": 0,
+            "used_min": 0,
+            "free_min": 0,
+            "load_pct": "无可用时段",
+            "load_rate": null,
+            "ops": []
+          }
+        },
+        "workers": {},
+        "shift_label": "第1班 08:00–16:00"
+      },
+      "compare_to_base": null
+    },
+    {
+      "label": "M4 开放 11:00–12:00",
+      "m4_window": [
+        [
+          180,
+          240
+        ]
+      ],
+      "state": {
+        "usable": true,
+        "status": "OPTIMAL",
+        "status_zh": "最优",
+        "optimal_proven": true,
+        "problems": [],
+        "reason": "",
+        "row_count": 4
+      },
+      "rows": [
+        {
+          "job": "J1",
+          "seq": 10,
+          "kind": "铣",
+          "min": 120,
+          "machine": "M1",
+          "worker": "W1",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 120,
+          "end_hhmm": "10:00",
+          "frozen": true
+        },
+        {
+          "job": "J2",
+          "seq": 10,
+          "kind": "铣",
+          "min": 180,
+          "machine": "M2",
+          "worker": "W2",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 180,
+          "end_hhmm": "11:00",
+          "frozen": true
+        },
+        {
+          "job": "J1",
+          "seq": 20,
+          "kind": "钻",
+          "min": 60,
+          "machine": "M4",
+          "worker": "W1",
+          "start": 180,
+          "start_hhmm": "11:00",
+          "end": 240,
+          "end_hhmm": "12:00",
+          "frozen": false
+        },
+        {
+          "job": "J2",
+          "seq": 20,
+          "kind": "钻",
+          "min": 90,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 300,
+          "start_hhmm": "13:00",
+          "end": 390,
+          "end_hhmm": "14:30",
+          "frozen": false
+        }
+      ],
+      "metrics": {
+        "per_job": {
+          "J1": {
+            "due": 240,
+            "due_hhmm": "12:00",
+            "end": 240,
+            "end_hhmm": "12:00",
+            "tardiness": 0,
+            "on_time": true
+          },
+          "J2": {
+            "due": 390,
+            "due_hhmm": "14:30",
+            "end": 390,
+            "end_hhmm": "14:30",
+            "tardiness": 0,
+            "on_time": true
+          }
+        },
+        "on_time": "2/2",
+        "on_time_num": 2,
+        "on_time_den": 2,
+        "weighted_tardiness": 0.0,
+        "makespan": 390,
+        "makespan_hhmm": "14:30"
+      },
+      "load": {
+        "ok": true,
+        "reason": "",
+        "machines": {
+          "M4": {
+            "calendar_listed": true,
+            "open": true,
+            "capacity_min": 60,
+            "used_min": 60,
+            "free_min": 0,
+            "load_pct": "100.00%",
+            "load_rate": 1.0,
+            "ops": [
+              [
+                "J1",
+                20
+              ]
+            ]
+          },
+          "M3": {
+            "calendar_listed": true,
+            "open": true,
+            "capacity_min": 180,
+            "used_min": 90,
+            "free_min": 90,
+            "load_pct": "50.00%",
+            "load_rate": 0.5,
+            "ops": [
+              [
+                "J2",
+                20
+              ]
+            ]
+          }
+        },
+        "workers": {},
+        "shift_label": "第1班 08:00–16:00"
+      },
+      "compare_to_base": {
+        "label": "M4 开放 11:00–12:00",
+        "base_label": "基准（M4 未开放）",
+        "jobs": {
+          "J1": {
+            "due_hhmm": "12:00",
+            "base_end_hhmm": "14:00",
+            "cand_end_hhmm": "12:00",
+            "base_tardiness": 120,
+            "cand_tardiness": 0,
+            "advance_min": 120,
+            "base_on_time": false,
+            "cand_on_time": true
+          },
+          "J2": {
+            "due_hhmm": "14:30",
+            "base_end_hhmm": "15:30",
+            "cand_end_hhmm": "14:30",
+            "base_tardiness": 60,
+            "cand_tardiness": 0,
+            "advance_min": 60,
+            "base_on_time": false,
+            "cand_on_time": true
+          }
+        },
+        "summary": {
+          "base_on_time": "0/2",
+          "cand_on_time": "2/2",
+          "base_weighted": 420.0,
+          "cand_weighted": 0.0,
+          "weighted_reduction": 420.0,
+          "base_makespan_hhmm": "15:30",
+          "cand_makespan_hhmm": "14:30",
+          "makespan_advance_min": 60,
+          "changed_ops": 2
+        },
+        "changes": [
+          {
+            "job": "J1",
+            "seq": 20,
+            "fields": [
+              "machine",
+              "start",
+              "end"
+            ],
+            "from": {
+              "machine": "M3",
+              "worker": "W1",
+              "start": 300,
+              "end": 360
+            },
+            "to": {
+              "machine": "M4",
+              "worker": "W1",
+              "start": 180,
+              "end": 240
+            },
+            "shift_min": -120
+          },
+          {
+            "job": "J2",
+            "seq": 20,
+            "fields": [
+              "start",
+              "end"
+            ],
+            "from": {
+              "machine": "M3",
+              "worker": "W1",
+              "start": 360,
+              "end": 450
+            },
+            "to": {
+              "machine": "M3",
+              "worker": "W1",
+              "start": 300,
+              "end": 390
+            },
+            "shift_min": -60
+          }
+        ],
+        "load": {
+          "base": {
+            "ok": true,
+            "reason": "",
+            "machines": {
+              "M3": {
+                "calendar_listed": true,
+                "open": true,
+                "capacity_min": 180,
+                "used_min": 150,
+                "free_min": 30,
+                "load_pct": "83.33%",
+                "load_rate": 0.8333,
+                "ops": [
+                  [
+                    "J1",
+                    20
+                  ],
+                  [
+                    "J2",
+                    20
+                  ]
+                ]
+              },
+              "M4": {
+                "calendar_listed": false,
+                "open": false,
+                "capacity_min": 0,
+                "used_min": 0,
+                "free_min": 0,
+                "load_pct": "无可用时段",
+                "load_rate": null,
+                "ops": []
+              }
+            },
+            "workers": {},
+            "shift_label": "第1班 08:00–16:00"
+          },
+          "cand": {
+            "ok": true,
+            "reason": "",
+            "machines": {
+              "M4": {
+                "calendar_listed": true,
+                "open": true,
+                "capacity_min": 60,
+                "used_min": 60,
+                "free_min": 0,
+                "load_pct": "100.00%",
+                "load_rate": 1.0,
+                "ops": [
+                  [
+                    "J1",
+                    20
+                  ]
+                ]
+              },
+              "M3": {
+                "calendar_listed": true,
+                "open": true,
+                "capacity_min": 180,
+                "used_min": 90,
+                "free_min": 90,
+                "load_pct": "50.00%",
+                "load_rate": 0.5,
+                "ops": [
+                  [
+                    "J2",
+                    20
+                  ]
+                ]
+              }
+            },
+            "workers": {},
+            "shift_label": "第1班 08:00–16:00"
+          }
+        }
+      }
+    },
+    {
+      "label": "M4 开放 11:00–11:50",
+      "m4_window": [
+        [
+          180,
+          230
+        ]
+      ],
+      "state": {
+        "usable": true,
+        "status": "OPTIMAL",
+        "status_zh": "最优",
+        "optimal_proven": true,
+        "problems": [],
+        "reason": "",
+        "row_count": 4
+      },
+      "rows": [
+        {
+          "job": "J1",
+          "seq": 10,
+          "kind": "铣",
+          "min": 120,
+          "machine": "M1",
+          "worker": "W1",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 120,
+          "end_hhmm": "10:00",
+          "frozen": true
+        },
+        {
+          "job": "J2",
+          "seq": 10,
+          "kind": "铣",
+          "min": 180,
+          "machine": "M2",
+          "worker": "W2",
+          "start": 0,
+          "start_hhmm": "08:00",
+          "end": 180,
+          "end_hhmm": "11:00",
+          "frozen": true
+        },
+        {
+          "job": "J1",
+          "seq": 20,
+          "kind": "钻",
+          "min": 60,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 300,
+          "start_hhmm": "13:00",
+          "end": 360,
+          "end_hhmm": "14:00",
+          "frozen": false
+        },
+        {
+          "job": "J2",
+          "seq": 20,
+          "kind": "钻",
+          "min": 90,
+          "machine": "M3",
+          "worker": "W1",
+          "start": 360,
+          "start_hhmm": "14:00",
+          "end": 450,
+          "end_hhmm": "15:30",
+          "frozen": false
+        }
+      ],
+      "metrics": {
+        "per_job": {
+          "J1": {
+            "due": 240,
+            "due_hhmm": "12:00",
+            "end": 360,
+            "end_hhmm": "14:00",
+            "tardiness": 120,
+            "on_time": false
+          },
+          "J2": {
+            "due": 390,
+            "due_hhmm": "14:30",
+            "end": 450,
+            "end_hhmm": "15:30",
+            "tardiness": 60,
+            "on_time": false
+          }
+        },
+        "on_time": "0/2",
+        "on_time_num": 0,
+        "on_time_den": 2,
+        "weighted_tardiness": 420.0,
+        "makespan": 450,
+        "makespan_hhmm": "15:30"
+      },
+      "load": {
+        "ok": true,
+        "reason": "",
+        "machines": {
+          "M3": {
+            "calendar_listed": true,
+            "open": true,
+            "capacity_min": 180,
+            "used_min": 150,
+            "free_min": 30,
+            "load_pct": "83.33%",
+            "load_rate": 0.8333,
+            "ops": [
+              [
+                "J1",
+                20
+              ],
+              [
+                "J2",
+                20
+              ]
+            ]
+          },
+          "M4": {
+            "calendar_listed": true,
+            "open": true,
+            "capacity_min": 50,
+            "used_min": 0,
+            "free_min": 50,
+            "load_pct": "0.00%",
+            "load_rate": 0.0,
+            "ops": []
+          }
+        },
+        "workers": {},
+        "shift_label": "第1班 08:00–16:00"
+      },
+      "compare_to_base": {
+        "label": "M4 开放 11:00–11:50",
+        "base_label": "基准（M4 未开放）",
+        "jobs": {
+          "J1": {
+            "due_hhmm": "12:00",
+            "base_end_hhmm": "14:00",
+            "cand_end_hhmm": "14:00",
+            "base_tardiness": 120,
+            "cand_tardiness": 120,
+            "advance_min": 0,
+            "base_on_time": false,
+            "cand_on_time": false
+          },
+          "J2": {
+            "due_hhmm": "14:30",
+            "base_end_hhmm": "15:30",
+            "cand_end_hhmm": "15:30",
+            "base_tardiness": 60,
+            "cand_tardiness": 60,
+            "advance_min": 0,
+            "base_on_time": false,
+            "cand_on_time": false
+          }
+        },
+        "summary": {
+          "base_on_time": "0/2",
+          "cand_on_time": "0/2",
+          "base_weighted": 420.0,
+          "cand_weighted": 420.0,
+          "weighted_reduction": 0.0,
+          "base_makespan_hhmm": "15:30",
+          "cand_makespan_hhmm": "15:30",
+          "makespan_advance_min": 0,
+          "changed_ops": 0
+        },
+        "changes": [],
+        "load": {
+          "base": {
+            "ok": true,
+            "reason": "",
+            "machines": {
+              "M3": {
+                "calendar_listed": true,
+                "open": true,
+                "capacity_min": 180,
+                "used_min": 150,
+                "free_min": 30,
+                "load_pct": "83.33%",
+                "load_rate": 0.8333,
+                "ops": [
+                  [
+                    "J1",
+                    20
+                  ],
+                  [
+                    "J2",
+                    20
+                  ]
+                ]
+              },
+              "M4": {
+                "calendar_listed": false,
+                "open": false,
+                "capacity_min": 0,
+                "used_min": 0,
+                "free_min": 0,
+                "load_pct": "无可用时段",
+                "load_rate": null,
+                "ops": []
+              }
+            },
+            "workers": {},
+            "shift_label": "第1班 08:00–16:00"
+          },
+          "cand": {
+            "ok": true,
+            "reason": "",
+            "machines": {
+              "M3": {
+                "calendar_listed": true,
+                "open": true,
+                "capacity_min": 180,
+                "used_min": 150,
+                "free_min": 30,
+                "load_pct": "83.33%",
+                "load_rate": 0.8333,
+                "ops": [
+                  [
+                    "J1",
+                    20
+                  ],
+                  [
+                    "J2",
+                    20
+                  ]
+                ]
+              },
+              "M4": {
+                "calendar_listed": true,
+                "open": true,
+                "capacity_min": 50,
+                "used_min": 0,
+                "free_min": 50,
+                "load_pct": "0.00%",
+                "load_rate": 0.0,
+                "ops": []
+              }
+            },
+            "workers": {},
+            "shift_label": "第1班 08:00–16:00"
+          }
+        }
+      }
+    }
+  ],
+  "checks": {
+    "base_usable": true,
+    "base_j1_360_120": true,
+    "base_j2_450_60": true,
+    "base_on_time_0_of_2": true,
+    "base_weighted_420": true,
+    "c60_usable": true,
+    "c60_weighted_0": true,
+    "c60_on_time_2_of_2": true,
+    "c60_j1_240": true,
+    "c60_j2_390": true,
+    "c60_j1_op_on_m4": true,
+    "c60_j2_op_on_m3": true,
+    "c60_m3_used_90": true,
+    "c60_m4_used_60": true,
+    "c60_changed_two": true,
+    "c60_j1_advance_120": true,
+    "c60_j2_advance_60": true,
+    "c50_usable": true,
+    "c50_weighted_420": true,
+    "c50_no_change": true,
+    "c50_no_advance": true,
+    "frozen_kept_two": true,
+    "frozen_times_kept": true,
+    "base_m4_not_listed": true,
+    "load_reports_ok": true
+  },
+  "checks_ok": true
+}

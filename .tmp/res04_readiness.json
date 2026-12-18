@@ -1,0 +1,729 @@
+{
+ "meta": {
+  "step": "决赛第 04 步",
+  "kind": "资源对象导出（匿名）",
+  "note": "不含人员姓名与设备编号；仅资源整理，不含授权、排班与产能结论"
+ },
+ "overview": {
+  "设备": {
+   "工作表": "2307",
+   "表头行": 2,
+   "记录数": 30,
+   "数量合计": 34,
+   "数量为空记录": 0,
+   "类别数": 15,
+   "类别分布": {
+    "加工中心": 5,
+    "四轴加工中心": 3,
+    "五轴加工中心": 3,
+    "长桁加工中心": 3,
+    "车铣复合": 3,
+    "排刀车": 3,
+    "重切加工中心": 2,
+    "龙门加工中心": 1,
+    "精孔珩磨机": 1,
+    "无心磨床": 1,
+    "平面磨床": 1,
+    "普铣": 1,
+    "锯床": 1,
+    "台钻": 1,
+    "攻丝机": 1
+   },
+   "多编号未拆分的记录": 4,
+   "缺失字段统计": {
+    "行程范围": 4,
+    "备注": 2
+   },
+   "来源行区间": "3-32",
+   "校验": "数量合计 = 34；缺失数量记录 = 0（不按 0 计）"
+  },
+  "人员": {
+   "工作表": "Sheet1",
+   "表头行": 2,
+   "记录数": 32,
+   "技能等级分布": {
+    "高级": 14,
+    "中级": 12,
+    "初级": 6
+   },
+   "工种分布": {
+    "铣工": 12,
+    "车工": 8,
+    "普工": 6,
+    "质检员": 3,
+    "工程师": 1,
+    "技术员": 1,
+    "资料员": 1
+   },
+   "部门分组数": 6,
+   "部门取自合并单元格": 26,
+   "缺失字段统计": {
+    "从业年限": 9
+   },
+   "来源行区间": "3-34",
+   "校验": "等级合计 = 32 = 记录数 32"
+  },
+  "技能等级说明（原样记录，不作授权用）": {
+   "高级": "具备熟练操作调制本部门所有设备能力，熟练调试任何产品零件能力",
+   "中级": "具备操作调制本部门大部分设备能力，能对简单零件进行调试",
+   "初级": "不具备单独的设备调试能力，只能配合中，高级师傅装夹零件"
+  },
+  "当前未提供的信息": [
+   "设备与工序的适配授权（哪台设备被批准加工哪类工序/精度）",
+   "五轴或四轴设备的操作授权与持证人员清单",
+   "班次、排班与每日可用工时",
+   "设备可用时段、保养/停机计划与日历",
+   "人员当日在岗状态与请假信息"
+  ]
+ },
+ "equipment": [
+  {
+   "row": 3,
+   "category": "加工中心",
+   "qty": 1.0,
+   "model": "a-D14MiA",
+   "tw": "500*400",
+   "note": "10000转，加工精度0.005",
+   "workshop": "精工车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 4,
+   "category": "加工中心",
+   "qty": 1.0,
+   "model": "FH-1160L",
+   "tw": "1100*600",
+   "note": "15000转，加工精度0.005",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 5,
+   "category": "加工中心",
+   "qty": 2.0,
+   "model": "V8",
+   "tw": "800*500",
+   "note": "10000转，加工精度0.005",
+   "workshop": "精工车间",
+   "multi_code": true,
+   "missing": []
+  },
+  {
+   "row": 6,
+   "category": "四轴加工中心",
+   "qty": 1.0,
+   "model": "GMT400II-4",
+   "tw": "500*400",
+   "note": "15000转，加工精度0.005",
+   "workshop": "精工车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 7,
+   "category": "加工中心",
+   "qty": 1.0,
+   "model": "DC6060B",
+   "tw": "600*600",
+   "note": "20000转，加工精度0.005",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 8,
+   "category": "五轴加工中心",
+   "qty": 1.0,
+   "model": "T5-5",
+   "tw": "500*400",
+   "note": "20000转，加工精度0.005",
+   "workshop": "精工车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 9,
+   "category": "四轴加工中心",
+   "qty": 1.0,
+   "model": "1160-4",
+   "tw": "1100*600",
+   "note": "10000转，加工精度0.005",
+   "workshop": "精工车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 10,
+   "category": "五轴加工中心",
+   "qty": 1.0,
+   "model": "V8-5",
+   "tw": "800*500*200",
+   "note": "15000转，加工精度0.005",
+   "workshop": "精工车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 11,
+   "category": "龙门加工中心",
+   "qty": 1.0,
+   "model": "DV3016",
+   "tw": "3100*1600*800",
+   "note": "龙门宽1600，工作台3000*1400 BT50 8000转，α电机 加工精度0.02",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 12,
+   "category": "长桁加工中心",
+   "qty": 1.0,
+   "model": "HCE-6500",
+   "tw": "6500*650*650",
+   "note": "6米5长尺寸，12000转，加工精度0.02",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 13,
+   "category": "长桁加工中心",
+   "qty": 1.0,
+   "model": "HCD-660",
+   "tw": "6600*560*650",
+   "note": "6米6长尺寸，BT50主轴8000转，加工精度0.02",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 14,
+   "category": "长桁加工中心",
+   "qty": 1.0,
+   "model": "HB-660",
+   "tw": "6600*650*650",
+   "note": "6米6长尺寸，12000转，加工精度0.02",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 15,
+   "category": "四轴加工中心",
+   "qty": 1.0,
+   "model": "1160-4",
+   "tw": "1100*600",
+   "note": "10000转，加工精度0.005",
+   "workshop": "精工车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 16,
+   "category": "加工中心",
+   "qty": 1.0,
+   "model": "1680",
+   "tw": "1600*800",
+   "note": "10000转，加工精度0.005",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 17,
+   "category": "五轴加工中心",
+   "qty": 1.0,
+   "model": "V1680-5",
+   "tw": "1600*800*1100",
+   "note": "10000转，加工精度0.005，转盘直径500",
+   "workshop": "精工车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 18,
+   "category": "重切加工中心",
+   "qty": 1.0,
+   "model": "115",
+   "tw": "1100*500",
+   "note": "8000转，加工精度0.05",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 19,
+   "category": "重切加工中心",
+   "qty": 1.0,
+   "model": "115",
+   "tw": "1100*500",
+   "note": "6000转，齿轮头，加工精度0.05",
+   "workshop": "空天车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 20,
+   "category": "车铣复合",
+   "qty": 1.0,
+   "model": "MTNC-46DY",
+   "tw": "中心孔通46",
+   "note": "5000转，加工精度0.005",
+   "workshop": "车铣车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 21,
+   "category": "车铣复合",
+   "qty": 1.0,
+   "model": "MTNC-25DY",
+   "tw": "中心孔通25",
+   "note": "5000转，加工精度0.005",
+   "workshop": "车铣车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 22,
+   "category": "车铣复合",
+   "qty": 2.0,
+   "model": "6146WY",
+   "tw": "中心孔通46",
+   "note": "5000转，12工位加工精度0.005",
+   "workshop": "车铣车间",
+   "multi_code": true,
+   "missing": []
+  },
+  {
+   "row": 23,
+   "category": "排刀车",
+   "qty": 2.0,
+   "model": "MTNC-25",
+   "tw": "中心孔通25",
+   "note": "5000转，加工精度0.005",
+   "workshop": "车铣车间",
+   "multi_code": true,
+   "missing": []
+  },
+  {
+   "row": 24,
+   "category": "排刀车",
+   "qty": 1.0,
+   "model": "NC46",
+   "tw": "中心孔通46",
+   "note": "5000转，加工精度0.005",
+   "workshop": "车铣车间",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 25,
+   "category": "排刀车",
+   "qty": 2.0,
+   "model": "XKC-30F",
+   "tw": "中心孔通30",
+   "note": "5000转，加工精度0.005",
+   "workshop": "车铣车间",
+   "multi_code": true,
+   "missing": []
+  },
+  {
+   "row": 26,
+   "category": "精孔珩磨机",
+   "qty": 1.0,
+   "model": "HM2000",
+   "tw": "φ3-φ100",
+   "note": "250-2500转/分，冲程-0-160",
+   "workshop": "钳工",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 27,
+   "category": "无心磨床",
+   "qty": 1.0,
+   "model": "MT1040A",
+   "tw": "φ2-φ40",
+   "note": "磨削长度120，精度0.002",
+   "workshop": "钳工",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 28,
+   "category": "平面磨床",
+   "qty": 1.0,
+   "model": "MY250",
+   "tw": "500×250",
+   "note": "磨削平面度300/0.005",
+   "workshop": "钳工",
+   "multi_code": false,
+   "missing": []
+  },
+  {
+   "row": 29,
+   "category": "普铣",
+   "qty": 1.0,
+   "model": "2#",
+   "tw": "",
+   "note": "",
+   "workshop": "钳工",
+   "multi_code": false,
+   "missing": [
+    "行程范围",
+    "备注"
+   ]
+  },
+  {
+   "row": 30,
+   "category": "锯床",
+   "qty": 1.0,
+   "model": "GB4028",
+   "tw": "",
+   "note": "",
+   "workshop": "钳工",
+   "multi_code": false,
+   "missing": [
+    "行程范围",
+    "备注"
+   ]
+  },
+  {
+   "row": 31,
+   "category": "台钻",
+   "qty": 1.0,
+   "model": "ZS4112-A",
+   "tw": "",
+   "note": "16mm",
+   "workshop": "钳工",
+   "multi_code": false,
+   "missing": [
+    "行程范围"
+   ]
+  },
+  {
+   "row": 32,
+   "category": "攻丝机",
+   "qty": 1.0,
+   "model": "SWJ-6B",
+   "tw": "",
+   "note": "6mm",
+   "workshop": "钳工",
+   "multi_code": false,
+   "missing": [
+    "行程范围"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "row": 3,
+   "dept": "精工车间",
+   "trade": "铣工",
+   "grade": "高级",
+   "years": 10.0,
+   "dept_from_merge": false,
+   "missing": []
+  },
+  {
+   "row": 4,
+   "dept": "精工车间",
+   "trade": "铣工",
+   "grade": "高级",
+   "years": 5.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 5,
+   "dept": "精工车间",
+   "trade": "铣工",
+   "grade": "高级",
+   "years": 5.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 6,
+   "dept": "精工车间",
+   "trade": "铣工",
+   "grade": "初级",
+   "years": 1.5,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 7,
+   "dept": "精工车间",
+   "trade": "铣工",
+   "grade": "中级",
+   "years": 3.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 8,
+   "dept": "精工车间",
+   "trade": "铣工",
+   "grade": "初级",
+   "years": 1.5,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 9,
+   "dept": "空天装备车间",
+   "trade": "铣工",
+   "grade": "高级",
+   "years": 4.0,
+   "dept_from_merge": false,
+   "missing": []
+  },
+  {
+   "row": 10,
+   "dept": "空天装备车间",
+   "trade": "铣工",
+   "grade": "高级",
+   "years": 4.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 11,
+   "dept": "空天装备车间",
+   "trade": "铣工",
+   "grade": "中级",
+   "years": 2.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 12,
+   "dept": "空天装备车间",
+   "trade": "铣工",
+   "grade": "高级",
+   "years": 8.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 13,
+   "dept": "空天装备车间",
+   "trade": "铣工",
+   "grade": "中级",
+   "years": 8.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 14,
+   "dept": "空天装备车间",
+   "trade": "铣工",
+   "grade": "高级",
+   "years": 10.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 15,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "高级",
+   "years": 10.0,
+   "dept_from_merge": false,
+   "missing": []
+  },
+  {
+   "row": 16,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "高级",
+   "years": 10.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 17,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "高级",
+   "years": 12.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 18,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "高级",
+   "years": 8.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 19,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "中级",
+   "years": 2.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 20,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "中级",
+   "years": 3.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 21,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "中级",
+   "years": 3.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 22,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "车工",
+   "grade": "中级",
+   "years": 3.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 23,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "普工",
+   "grade": "初级",
+   "years": null,
+   "dept_from_merge": true,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 24,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "普工",
+   "grade": "初级",
+   "years": null,
+   "dept_from_merge": true,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 25,
+   "dept": "车 铣 恒 温 车 间",
+   "trade": "普工",
+   "grade": "初级",
+   "years": null,
+   "dept_from_merge": true,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 26,
+   "dept": "技\n术",
+   "trade": "工程师",
+   "grade": "高级",
+   "years": 11.0,
+   "dept_from_merge": false,
+   "missing": []
+  },
+  {
+   "row": 27,
+   "dept": "技\n术",
+   "trade": "技术员",
+   "grade": "中级",
+   "years": 3.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 28,
+   "dept": "技\n术",
+   "trade": "资料员",
+   "grade": "初级",
+   "years": 2.0,
+   "dept_from_merge": true,
+   "missing": []
+  },
+  {
+   "row": 29,
+   "dept": "质量部",
+   "trade": "质检员",
+   "grade": "高级",
+   "years": null,
+   "dept_from_merge": false,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 30,
+   "dept": "质量部",
+   "trade": "质检员",
+   "grade": "中级",
+   "years": null,
+   "dept_from_merge": true,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 31,
+   "dept": "质量部",
+   "trade": "质检员",
+   "grade": "中级",
+   "years": null,
+   "dept_from_merge": true,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 32,
+   "dept": "钳\n工",
+   "trade": "普工",
+   "grade": "高级",
+   "years": null,
+   "dept_from_merge": false,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 33,
+   "dept": "钳\n工",
+   "trade": "普工",
+   "grade": "中级",
+   "years": null,
+   "dept_from_merge": true,
+   "missing": [
+    "从业年限"
+   ]
+  },
+  {
+   "row": 34,
+   "dept": "钳\n工",
+   "trade": "普工",
+   "grade": "中级",
+   "years": null,
+   "dept_from_merge": true,
+   "missing": [
+    "从业年限"
+   ]
+  }
+ ]
+}

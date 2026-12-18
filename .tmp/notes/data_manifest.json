@@ -1,0 +1,85 @@
+[
+ {
+  "name": "主要设备清单-YM2612.xls",
+  "size": 32256,
+  "sha256": "29da1a2ef7f56338569e74e11d3e509bf4d01cad28fa842fca6da9e967d5ee99",
+  "sheets": [
+   [
+    "2307",
+    32,
+    9,
+    "visible"
+   ]
+  ]
+ },
+ {
+  "name": "技术工时统计-参考.xlsm",
+  "size": 213145,
+  "sha256": "4012030bc7d83155875137c26f868aaa688ec89ba1111b6f9d14a72d0cd0662f",
+  "sheets": [
+   [
+    "Sheet1",
+    2378,
+    25,
+    "hidden"
+   ],
+   [
+    "Sheet2",
+    1,
+    1,
+    "hidden"
+   ],
+   [
+    "Sheet1 (3)",
+    9,
+    103,
+    "visible"
+   ]
+  ]
+ },
+ {
+  "name": "榜单4问题征集表-YM261210xlsx.xlsx",
+  "size": 27189,
+  "sha256": "9cd6c006c3c60dfab9b4f774e1e5e7113a7849f281120552d23a7f8405aaf961",
+  "sheets": [
+   [
+    "Sheet1",
+    117,
+    4,
+    "visible"
+   ]
+  ]
+ },
+ {
+  "name": "现有人员技能等级划分.xlsx",
+  "size": 12853,
+  "sha256": "b8ef454cf3c5170629e7fb0c9f8af7d3a78155be651f32a5933a2124a9e29ab1",
+  "sheets": [
+   [
+    "Sheet1",
+    34,
+    16375,
+    "visible"
+   ]
+  ]
+ },
+ {
+  "name": "生产在制总表参考.xlsx",
+  "size": 532085,
+  "sha256": "9e1b60eddd644574872a68524c6507e180f67c5819071934f78ae1741c5c85e8",
+  "sheets": [
+   [
+    "生产总表",
+    2755,
+    35,
+    "visible"
+   ]
+  ]
+ },
+ {
+  "name": "计划表参考2.xlsx",
+  "size": 1846272,
+  "sha256": "b6c9a3039dff9b2827d8e37f07c55ed2fc9340198fd129d0ac691f4ce6695875",
+  "error": "BadZipFile / XLRDError"
+ }
+]
